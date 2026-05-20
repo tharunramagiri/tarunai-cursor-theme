@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "headline": "See the World in Style",
+        "subheadline": "Premium Eyewear",
+        "cta_text": "Shop Collection",
+        "cta_link": "shopify://collections/all",
+        "overlay_opacity": 40
+      }
+    },
+    "featured_products": {
+      "type": "product-showcase",
+      "settings": {
+        "title": "Featured Collection",
+        "collection": "all",
+        "products_limit": 8,
+        "columns_desktop": 4
+      }
+    }
+  },
+  "order": ["hero", "featured_products"]
+}

@@ -1,0 +1,281 @@
+{% comment %}
+  Hero Section - Premium Eyewear
+  AI-Generated for tarunai optical store
+  Features: Full viewport, parallax, customizable
+{% endcomment %}
+
+<section class="hero-section" data-section-id="{{ section.id }}" data-section-type="hero">
+  <div class="hero-background">
+    {% if section.settings.background_image != blank %}
+      {{ section.settings.background_image | image_url: width: 3840 | image_tag:
+        loading: 'eager',
+        class: 'hero-image',
+        alt: section.settings.headline,
+        sizes: '100vw'
+      }}
+    {% else %}
+      <div class="hero-placeholder">
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    {% endif %}
+    <div class="hero-overlay" style="background-color: {{ section.settings.overlay_color }}; opacity: {{ section.settings.overlay_opacity }}%;"></div>
+  </div>
+  
+  <div class="hero-content">
+    <div class="hero-inner">
+      {% if section.settings.subheadline != blank %}
+        <p class="hero-subheadline" data-aos="fade-up" data-aos-delay="100">
+          {{ section.settings.subheadline | escape }}
+        </p>
+      {% endif %}
+      
+      {% if section.settings.headline != blank %}
+        <h1 class="hero-headline" data-aos="fade-up" data-aos-delay="200">
+          {{ section.settings.headline | escape }}
+        </h1>
+      {% endif %}
+      
+      {% if section.settings.cta_text != blank %}
+        <div class="hero-cta" data-aos="fade-up" data-aos-delay="300">
+          <a href="{{ section.settings.cta_link }}" class="hero-button">
+            {{ section.settings.cta_text | escape }}
+            <svg class="hero-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  
+  {% if section.settings.show_scroll_indicator %}
+    <div class="hero-scroll">
+      <span class="scroll-text">{{ section.settings.scroll_text | default: 'Scroll' }}</span>
+      <div class="scroll-line"></div>
+    </div>
+  {% endif %}
+</section>
+
+<style>
+  .hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  
+  .hero-image,
+  .hero-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .hero-placeholder .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+  
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+    color: {{ section.settings.text_color }};
+  }
+  
+  .hero-subheadline {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+  
+  .hero-headline {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    letter-spacing: -2px;
+  }
+  
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.125rem 2.5rem;
+    background: {{ section.settings.button_background }};
+    color: {{ section.settings.button_text_color }};
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+  
+  .hero-button:hover {
+    background: transparent;
+    border-color: {{ section.settings.button_background }};
+    color: {{ section.settings.button_background }};
+    transform: translateY(-2px);
+  }
+  
+  .hero-arrow {
+    transition: transform 0.3s ease;
+  }
+  
+  .hero-button:hover .hero-arrow {
+    transform: translateX(4px);
+  }
+  
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: {{ section.settings.text_color }};
+    opacity: 0.7;
+  }
+  
+  .scroll-text {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: currentColor;
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  
+  @keyframes scrollBounce {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.5; }
+  }
+  
+  @media (max-width: 768px) {
+    .hero-content {
+      padding: 1.5rem;
+    }
+    
+    .hero-button {
+      padding: 1rem 2rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "default": "Premium Eyewear"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "See the World in Style"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button Text",
+      "default": "Shop Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_indicator",
+      "label": "Show Scroll Indicator",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "scroll_text",
+      "label": "Scroll Text",
+      "default": "Scroll"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

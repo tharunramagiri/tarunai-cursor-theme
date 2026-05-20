@@ -1,0 +1,25 @@
+{
+  "general": {
+    "404": {
+      "title": "Page Not Found",
+      "subtext": "The page you requested does not exist.",
+      "link": "Continue Shopping"
+    },
+    "accessibility": {
+      "skip_to_text": "Skip to content",
+      "refresh_page": "Refreshing page",
+      "link_messages": {
+        "new_window": "Opens in a new window."
+      }
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "sections": {
+    "header": {
+      "title": "Header"
+    }
+  }
+}

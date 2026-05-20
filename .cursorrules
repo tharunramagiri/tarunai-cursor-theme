@@ -1,0 +1,53 @@
+# Shopify Theme Development Rules for Cursor AI
+# Reference: youtube.com/watch?v=Mk6cv0f_nnc
+
+## PROJECT CONTEXT
+- Building premium Shopify themes for tarunai
+- Target: Eyewear/optical store (soluzione-ottica.myshopify.com)
+- Style: Modern, minimalist, premium
+- Reference: otticariccio.it
+
+## CODE STANDARDS
+
+### Liquid (Shopify Templating)
+- Use Shopify 2.0 JSON templates
+- All sections must have {% schema %} blocks
+- Use {{ | image_url }} for images
+- Use {% form %} for forms
+- Add proper accessibility attributes
+
+### CSS
+- Mobile-first responsive design
+- CSS variables for colors (use :root)
+- Use Shopify's CSS custom properties
+- Avoid !important
+- Organize by component
+
+### JavaScript
+- Vanilla JS only (no jQuery)
+- Use Shopify's global variables
+- Add event delegation for dynamic content
+- Comment complex logic
+
+## SECTION STRUCTURE
+Every section must have:
+1. Comment header explaining purpose
+2. HTML/Liquid markup
+3. Inline styles (for critical CSS)
+4. {% schema %} with all settings
+5. Mobile responsive styles
+
+## PROMPT PATTERNS
+When generating code, I should:
+1. Understand the design goal first
+2. Generate complete, working code
+3. Include all edge cases
+4. Add proper error handling
+5. Test for Shopify compatibility
+
+## SHOPIFY REQUIREMENTS
+- layout/theme.liquid must have {{ content_for_header }}
+- templates must be .json format
+- sections must be .liquid format
+- config/settings_schema.json required
+- locales/en.default.json required
